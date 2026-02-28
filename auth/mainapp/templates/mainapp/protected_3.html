@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Страница PROTECTED 3</h1>
+<a href="/">На главную</a>
+
+{% if 1 in user_groups %}
+<h1>Этот текст видят пользователи группы "Автосалон"</h1>
+{% endif %}
+
+{% if perms.mainapp.protected_2_access %}
+<h1>Этот текст видят пользователи группы "Библиотека"</h1>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="" method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Логин">
+    <input type="text" name="password" placeholder="Пароль">
+    <input type="text" name="password_confirm"
+           placeholder="Пароль еще раз">
+    <input type="submit">
+</form>
+{% if request.GET.password == 'error' %}
+<p style="color:red">Пароли не совпадают</p>
+{% endif %}
+{% if request.GET.username == 'exists' %}
+<p style="color:red">Логин уже занят</p>
+{% endif %}
+<a href="/">Назад на Главную страницу</a>
+</body>
+</html>
